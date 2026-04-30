@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();                        
             $table->string('title');             
             $table->text('description')->nullable();
-            $table->enum('status', ['à faire', 'en cours', 'terminé'])
-                  ->default('à faire');             
+            $table->enum('status', ['todo', 'in_progress', 'done'])
+                  ->default('todo');             
             $table->date('due_date')->nullable();
             $table->foreignId('user_id')
                   ->constrained()

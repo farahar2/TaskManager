@@ -121,7 +121,7 @@
                 {{-- Date échéance --}}
                 @if($task->due_date)
                     <span class="text-xs {{ $isOverdue ? 'text-danger font-semibold' : 'text-ink/40' }}">
-                        {{ $isOverdue ? '⚠ ' : '' }}{{ $task->due_date->format('d/m/Y') }}
+                        {{ $isOverdue ? '⚠ ' : '' }}{{  old('due_date', $task->due_date ? \Carbon\Carbon::parse($task->due_date)->format('Y-m-d') : '') }}
                     </span>
                 @endif
 

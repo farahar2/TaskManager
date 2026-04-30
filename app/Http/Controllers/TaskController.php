@@ -8,20 +8,19 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-
-     // Affichage de la liste des tâches
+    // Liste des tâches + filtres
     public function index(Request $request)
     {
         // On récupère uniquement les tâches de l'utilisateur connecté
         $query = Task::where('user_id', auth()->id())
                      ->with('category');
 
-        // Filtre par statut
+        // Filtre par statut (optionnel)
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        // Filtre par catégorie
+        // Filtre par catégorie (optionnel)
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->category_id);
         }
@@ -32,16 +31,17 @@ class TaskController extends Controller
 
         // Compteurs par statut
         $counts = [
-            'à faire'        => Task::where('user_id', auth()->id())
-                                 ->where('status', 'à faire')->count(),
-            'en cours' => Task::where('user_id', auth()->id())
-                                 ->where('status', 'en cours')->count(),
-            'terminé'        => Task::where('user_id', auth()->id())
-                                 ->where('status', 'terminé')->count(),
+            'todo'        => Task::where('user_id', auth()->id())
+                                 ->where('status', 'todo')->count(),
+            'in_progress' => Task::where('user_id', auth()->id())
+                                 ->where('status', 'in_progress')->count(),
+            'done'        => Task::where('user_id', auth()->id())
+                                 ->where('status', 'done')->count(),
         ];
 
         return view('tasks.index', compact('tasks', 'categories', 'counts'));
     }
+
 
     // Formulaire de création
 
@@ -51,8 +51,9 @@ class TaskController extends Controller
         return view('tasks.create', compact('categories'));
     }
 
-    // Création d'une nouvelle tâche
-  
+
+    // Enregistrement d'une nouvelle tâche
+
     public function store(Request $request)
     {
         // Validation des données
@@ -92,7 +93,6 @@ class TaskController extends Controller
     }
 
     // Enregistrement des modifications
-
     public function update(Request $request, Task $task)
     {
         // Vérification propriété
@@ -123,6 +123,7 @@ class TaskController extends Controller
     }
 
     // Suppression d'une tâche
+
     public function destroy(Task $task)
     {
         // Vérification propriété
