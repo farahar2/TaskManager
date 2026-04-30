@@ -1,7 +1,9 @@
 <?php
 
 namespace Database\Seeders;
-
+use App\Models\User;
+use App\Models\Category;
+use App\Models\Task;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,5 +14,7 @@ class DatabaseSeeder extends Seeder
         CategorySeeder::class,
         UserSeeder::class,
     ]);    
+
+    Task::factory(20)->create();
 }
 }
