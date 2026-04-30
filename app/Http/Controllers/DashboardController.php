@@ -20,17 +20,17 @@ class DashboardController extends Controller
         // Compteurs par statut
         $counts = [
             'todo'        => Task::where('user_id', $userId)
-                                 ->where('status', 'todo')->count(),
+                                 ->where('status', 'à faire')->count(),
             'in_progress' => Task::where('user_id', $userId)
-                                 ->where('status', 'in_progress')->count(),
+                                 ->where('status', 'en cours')->count(),
             'done'        => Task::where('user_id', $userId)
-                                 ->where('status', 'done')->count(),
+                                 ->where('status', 'terminé')->count(),
         ];
 
         // Tâches en retard
         $overdueCount = Task::where('user_id', $userId)
                             ->where('due_date', '<', now())
-                            ->where('status', '!=', 'done')
+                            ->where('status', '!=', 'terminé')
                             ->count();
 
         return view('dashboard.index', compact(

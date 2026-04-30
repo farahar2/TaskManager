@@ -8,21 +8,20 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    // ────────────────────────────────────────
-    // Liste des tâches + filtres
-    // ────────────────────────────────────────
+
+     // Affichage de la liste des tâches
     public function index(Request $request)
     {
         // On récupère uniquement les tâches de l'utilisateur connecté
         $query = Task::where('user_id', auth()->id())
                      ->with('category');
 
-        // Filtre par statut (optionnel)
+        // Filtre par statut
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        // Filtre par catégorie (optionnel)
+        // Filtre par catégorie
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->category_id);
         }
@@ -33,29 +32,27 @@ class TaskController extends Controller
 
         // Compteurs par statut
         $counts = [
-            'todo'        => Task::where('user_id', auth()->id())
-                                 ->where('status', 'todo')->count(),
-            'in_progress' => Task::where('user_id', auth()->id())
-                                 ->where('status', 'in_progress')->count(),
-            'done'        => Task::where('user_id', auth()->id())
-                                 ->where('status', 'done')->count(),
+            'à faire'        => Task::where('user_id', auth()->id())
+                                 ->where('status', 'à faire')->count(),
+            'en cours' => Task::where('user_id', auth()->id())
+                                 ->where('status', 'en cours')->count(),
+            'terminé'        => Task::where('user_id', auth()->id())
+                                 ->where('status', 'terminé')->count(),
         ];
 
         return view('tasks.index', compact('tasks', 'categories', 'counts'));
     }
 
-    // ────────────────────────────────────────
     // Formulaire de création
-    // ────────────────────────────────────────
+
     public function create()
     {
         $categories = Category::all();
         return view('tasks.create', compact('categories'));
     }
 
-    // ────────────────────────────────────────
-    // Enregistrement d'une nouvelle tâche
-    // ────────────────────────────────────────
+    // Création d'une nouvelle tâche
+  
     public function store(Request $request)
     {
         // Validation des données
@@ -81,9 +78,8 @@ class TaskController extends Controller
                          ->with('success', 'Tâche créée avec succès.');
     }
 
-    // ────────────────────────────────────────
     // Formulaire de modification
-    // ────────────────────────────────────────
+
     public function edit(Task $task)
     {
         // Vérification que la tâche appartient à l'utilisateur connecté
@@ -95,9 +91,8 @@ class TaskController extends Controller
         return view('tasks.edit', compact('task', 'categories'));
     }
 
-    // ────────────────────────────────────────
     // Enregistrement des modifications
-    // ────────────────────────────────────────
+
     public function update(Request $request, Task $task)
     {
         // Vérification propriété
@@ -127,9 +122,7 @@ class TaskController extends Controller
                          ->with('success', 'Tâche modifiée avec succès.');
     }
 
-    // ────────────────────────────────────────
     // Suppression d'une tâche
-    // ────────────────────────────────────────
     public function destroy(Task $task)
     {
         // Vérification propriété
@@ -143,9 +136,7 @@ class TaskController extends Controller
                          ->with('success', 'Tâche supprimée avec succès.');
     }
 
-    // ────────────────────────────────────────
     // Changement rapide de statut (US7)
-    // ────────────────────────────────────────
     public function updateStatus(Request $request, Task $task)
     {
         // Vérification propriété

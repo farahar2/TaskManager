@@ -121,7 +121,7 @@
                 {{-- Date échéance --}}
                 @if($task->due_date)
                     <span class="text-xs {{ $isOverdue ? 'text-danger font-semibold' : 'text-ink/40' }}">
-                        {{ $isOverdue ? '⚠ ' : '' }}{{  \Carbon\Carbon::parse($task->due_date)->format('d/m/Y') }}
+                        {{ $isOverdue ? '⚠ ' : '' }}{{ $task->due_date->format('d/m/Y') }}
                     </span>
                 @endif
 
@@ -221,5 +221,16 @@
         {{ $tasks->links() }}
     </div>
 @endif
+
+{{-- FAB --}}
+<a href="{{ route('tasks.create') }}"
+   class="fixed bottom-8 right-8 w-14 h-14 bg-primary hover:bg-secondary
+          text-white rounded-2xl shadow-btn hover:shadow-xl
+          transition-all duration-200 flex items-center justify-center z-40
+          hover:scale-110">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+</a>
 
 @endsection

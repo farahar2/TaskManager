@@ -90,7 +90,7 @@
                     Date d'échéance
                 </label>
                 <input type="date" name="due_date"
-                       value="{{ old('due_date',  $task->due_date ? \Carbon\Carbon::parse($task->due_date)->format('Y-m-d') : '') }}"
+                       value="{{ old('due_date', $task->due_date?->format('Y-m-d')) }}"
                        class="w-full px-4 py-3 rounded-xl border border-purple-100
                               text-sm text-ink outline-none transition-all
                               focus:border-primary focus:ring-2 focus:ring-primary/10">
